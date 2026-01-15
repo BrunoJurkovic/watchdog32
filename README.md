@@ -10,6 +10,7 @@ An open-source uptime monitoring service for ESP32-C3 microcontrollers.
   - **ntfy** - Push notifications via ntfy.sh or self-hosted
   - **Discord** - Webhook notifications with embeds
   - **Telegram** - Bot messages with Markdown formatting
+  - **WhatsApp** - Group/individual messages via Whapi.cloud
 - JSON configuration stored on LittleFS filesystem
 - Auto WiFi reconnection
 
@@ -28,7 +29,7 @@ An open-source uptime monitoring service for ESP32-C3 microcontrollers.
 ### Installation
 
 1. Clone this repository
-2. Edit `data/config.json` with your settings
+2. Copy `data/config.example.json` to `data/config.json` and edit with your settings
 3. Build and upload firmware:
    ```bash
    pio run -t upload
@@ -116,6 +117,23 @@ Edit `data/config.json` before uploading to the device.
   "chat_id": "123456789"
 }
 ```
+
+#### WhatsApp
+
+Uses [Whapi.cloud](https://whapi.cloud) API. Free tier: 5 conversations/month.
+
+```json
+"whatsapp": {
+  "enabled": true,
+  "api_token": "your-whapi-api-token",
+  "to": "120363xxxxx@g.us"
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `api_token` | API token from Whapi.cloud dashboard |
+| `to` | Recipient: `number@s.whatsapp.net` (individual) or `id@g.us` (group) |
 
 ## How It Works
 
