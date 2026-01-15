@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "ntfy_provider.h"
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>

@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "wifi_manager.h"
 #include <WiFi.h>
 

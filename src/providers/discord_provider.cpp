@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "discord_provider.h"
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>

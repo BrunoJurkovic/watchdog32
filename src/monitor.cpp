@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "monitor.h"
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>

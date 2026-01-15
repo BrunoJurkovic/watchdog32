@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "notification_manager.h"
 
 void NotificationManager::registerProvider(NotificationProvider* provider) {
