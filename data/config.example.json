@@ -1,12 +1,12 @@
 {
   "wifi": {
-    "ssid": "YourNetworkName",
-    "password": "YourPassword"
+    "ssid": "YourWiFiNetwork",
+    "password": "YourWiFiPassword"
   },
   "services": [
     {
-      "name": "Example API",
-      "url": "https://httpstat.us/200",
+      "name": "Example Service",
+      "url": "https://example.com/health",
       "interval_sec": 60,
       "timeout_ms": 5000,
       "failure_threshold": 3,
@@ -19,7 +19,7 @@
     "ntfy": {
       "enabled": false,
       "server": "https://ntfy.sh",
-      "topic": "watchdog32-alerts",
+      "topic": "your-topic-name",
       "priority_down": "5",
       "priority_up": "2"
     },
@@ -32,6 +32,11 @@
       "enabled": false,
       "bot_token": "",
       "chat_id": ""
+    },
+    "whatsapp": {
+      "enabled": false,
+      "api_token": "",
+      "to": ""
     }
   },
   "settings": {

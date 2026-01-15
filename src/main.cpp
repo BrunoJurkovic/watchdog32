@@ -6,6 +6,7 @@
 #include "providers/ntfy_provider.h"
 #include "providers/discord_provider.h"
 #include "providers/telegram_provider.h"
+#include "providers/whatsapp_provider.h"
 
 ConfigManager configManager;
 WiFiManager wifiManager;
@@ -15,6 +16,7 @@ NotificationManager notificationManager;
 NtfyProvider ntfyProvider;
 DiscordProvider discordProvider;
 TelegramProvider telegramProvider;
+WhatsAppProvider whatsappProvider;
 
 bool sendRecoveryAlerts = true;
 
@@ -63,6 +65,7 @@ void setup() {
     notificationManager.registerProvider(&ntfyProvider);
     notificationManager.registerProvider(&discordProvider);
     notificationManager.registerProvider(&telegramProvider);
+    notificationManager.registerProvider(&whatsappProvider);
 
     // Configure notification providers
     JsonObject notifications = configManager.getNotificationConfig("ntfy");
@@ -76,6 +79,10 @@ void setup() {
     notifications = configManager.getNotificationConfig("telegram");
     if (!notifications.isNull()) {
         telegramProvider.configure(notifications);
+    }
+    notifications = configManager.getNotificationConfig("whatsapp");
+    if (!notifications.isNull()) {
+        whatsappProvider.configure(notifications);
     }
 
     // Load settings

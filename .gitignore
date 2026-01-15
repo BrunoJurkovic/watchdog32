@@ -4,3 +4,6 @@
 *.swo
 *~
 .DS_Store
+
+# Keep real config with secrets out of git
+data/config.json
