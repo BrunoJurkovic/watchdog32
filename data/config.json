@@ -1,0 +1,42 @@
+{
+  "wifi": {
+    "ssid": "YourNetworkName",
+    "password": "YourPassword"
+  },
+  "services": [
+    {
+      "name": "Example API",
+      "url": "https://httpstat.us/200",
+      "interval_sec": 60,
+      "timeout_ms": 5000,
+      "failure_threshold": 3,
+      "success_threshold": 2,
+      "auth_token": null,
+      "expected_status": null
+    }
+  ],
+  "notifications": {
+    "ntfy": {
+      "enabled": false,
+      "server": "https://ntfy.sh",
+      "topic": "watchdog32-alerts",
+      "priority_down": "5",
+      "priority_up": "2"
+    },
+    "discord": {
+      "enabled": false,
+      "webhook_url": "",
+      "username": "Watchdog32"
+    },
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    }
+  },
+  "settings": {
+    "check_interval_sec": 10,
+    "send_recovery_alerts": true,
+    "startup_delay_sec": 5
+  }
+}
