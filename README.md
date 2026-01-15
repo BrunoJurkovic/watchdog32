@@ -290,5 +290,5 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ---
 
 <p align="center">
-  <sub>Built with coffee and mass panic about server downtime.</sub>
+  <sub>Built with coffee, claude, and worries about server downtime.</sub>
 </p>
