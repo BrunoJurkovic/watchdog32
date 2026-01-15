@@ -22,8 +22,12 @@ bool sendRecoveryAlerts = true;
 
 void onStateChange(const ServiceStatus& service) {
     if (service.state == ServiceState::DOWN) {
+        // Always notify when service goes down
         notificationManager.notify(service);
-    } else if (service.state == ServiceState::UP && sendRecoveryAlerts) {
+    } else if (service.state == ServiceState::UP &&
+               service.previousState == ServiceState::DOWN &&
+               sendRecoveryAlerts) {
+        // Only notify recovery if it was previously DOWN (not on initial boot)
         notificationManager.notify(service);
     }
 }
